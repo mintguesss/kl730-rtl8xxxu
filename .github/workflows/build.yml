@@ -9,21 +9,21 @@ jobs:
   shellcheck:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: shellcheck build.sh install.sh uninstall.sh
 
   module:
     # Native arm64 runner: same architecture as the KL730, no cross compiler.
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential bc flex bison libssl-dev libelf-dev kmod patch xz-utils
       - name: Cache kernel tarball
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: work/linux-6.1.170.tar.xz*
           key: linux-6.1.170
@@ -33,7 +33,7 @@ jobs:
         run: |
           modinfo out/rtl8xxxu.ko | grep -E '^(vermagic|firmware|depends):'
           modinfo -F alias out/rtl8xxxu.ko | grep -qi 'v7392pB811' # Edimax N150
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rtl8xxxu-6.1.0-1-ci
           path: out/rtl8xxxu.ko

@@ -40,6 +40,7 @@ if [ -z "${CONFIG:-}" ]; then
     fi
 fi
 [ -r "$CONFIG" ] || die "kernel config not found: $CONFIG"
+CONFIG="$(cd "$(dirname "$CONFIG")" && pwd)/$(basename "$CONFIG")"   # we cd later
 
 if [ -z "${TARGET_RELEASE:-}" ]; then
     if [ "$on_board" = 1 ]; then TARGET_RELEASE="$(uname -r)"; else TARGET_RELEASE=6.1.0-1; fi
