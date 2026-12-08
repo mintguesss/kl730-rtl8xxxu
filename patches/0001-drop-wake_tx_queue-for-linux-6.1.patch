@@ -1,0 +1,16 @@
+rtl8xxxu: build the v6.3 driver against Linux 6.1
+
+ieee80211_handle_wake_tx_queue() only exists in mac80211 since Linux 6.2.
+On 6.1, a driver that sets only .tx keeps the legacy TX path, which is
+what rtl8xxxu used before 6.2, so drop the op.
+
+--- a/rtl8xxxu_core.c
++++ b/rtl8xxxu_core.c
+@@ -6861,7 +6861,6 @@
+
+ static const struct ieee80211_ops rtl8xxxu_ops = {
+ 	.tx = rtl8xxxu_tx,
+-	.wake_tx_queue = ieee80211_handle_wake_tx_queue,
+ 	.add_interface = rtl8xxxu_add_interface,
+ 	.remove_interface = rtl8xxxu_remove_interface,
+ 	.config = rtl8xxxu_config,
